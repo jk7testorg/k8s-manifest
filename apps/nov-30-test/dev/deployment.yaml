@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nov-30-test
+  namespace: dev
+  labels:
+    app: nov-30-test
+    backstage.io/kubernetes-id: nov-30-test
+    environment: dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nov-30-test
+  template:
+    metadata:
+      labels:
+        app: nov-30-test
+        backstage.io/kubernetes-id: nov-30-test
+        environment: dev
+    spec:
+      containers:
+        - name: nov-30-test
+          image: jaykumark7/nov-30-test:1.0.1
+          ports:
+            - containerPort: 5000
+          env:
+            - name: APP_ENV
+              value: "dev"
+            - name: URL_PREFIX
+              value: /nov-30-test-dev
+          resources:
+            requests:
+              memory: "384Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
