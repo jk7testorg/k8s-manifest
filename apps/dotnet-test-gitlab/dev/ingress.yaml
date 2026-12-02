@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dotnet-test-gitlab
+  namespace: dev
+  labels:
+    backstage.io/kubernetes-id: dotnet-test-gitlab
+    environment: dev
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /dotnet-test-gitlab-dev
+            pathType: Prefix
+            backend:
+              service:
+                name: dotnet-test-gitlab
+                port:
+                  number: 80
